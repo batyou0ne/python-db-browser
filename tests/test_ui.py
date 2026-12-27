@@ -433,6 +433,7 @@ def test_exports(win, tmp_path, monkeypatch):
 def png():
     from PyQt6.QtCore import QBuffer
     im = QImage(4, 3, QImage.Format.Format_RGB32)
+    im.fill(0xFF336699)  # a new QImage holds uninitialised memory
     buf = QBuffer()
     buf.open(QBuffer.OpenModeFlag.WriteOnly)
     im.save(buf, "PNG")
