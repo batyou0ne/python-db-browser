@@ -59,10 +59,10 @@ macOS'ta `dist/DB Browser.app` ve paylaşmak için `dist/DB Browser.zip` oluşur
 | Paneller | Hücre düzenleyici (metin, RTL, hex, görüntü, JSON, XML, hesaplama), SQL günlüğü, grafik, şema |
 | Aktarım | CSV içe/dışa, panodan CSV, JSON dışa, SQL dökümü içe/dışa |
 | Araçlar | Pragmalar, sıkıştırma, bütünlük kontrolleri, eklenti yükleme, SQLCipher şifreleme |
-| Diğer | `.sqbpro` proje dosyaları, tercihler, koyu/açık tema |
+| Diğer | `.sqbpro` proje dosyaları, tercihler, yeşil-beyaz, koyu ve açık tema |
 
-Özgün uygulamada olmayan eklemeler: adım adım geri alma, SQL parametreleri için soru penceresi,
-yabancı anahtardan ilgili satıra gitme, tamamlama sırasında tablo takma adlarını tanıma.
+Özgün uygulamada olmayan eklemeler: SQL parametreleri için soru penceresi, tamamlama sırasında tablo takma
+adlarını tanıma, yeşil-beyaz tema.
 
 ### Özgün uygulamadan farklar
 
