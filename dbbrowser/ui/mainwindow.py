@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from PyQt6.QtCore import QByteArray, QFileSystemWatcher, Qt, QTimer, QUrl, pyqtSignal
-from PyQt6.QtGui import QAction, QDesktopServices, QGuiApplication
+from PyQt6.QtGui import QAction, QDesktopServices
 from PyQt6.QtWidgets import (QApplication, QComboBox, QDockWidget, QFileDialog, QHBoxLayout, QInputDialog, QLabel, QMainWindow,
                              QMenu, QPushButton, QTabWidget, QToolBar, QVBoxLayout, QWhatsThis, QWidget)
 
@@ -17,7 +17,7 @@ from ..core.database import (HAS_CIPHER, SQLCIPHER4, CipherSettings, Database, E
 from ..core.project import Project
 from ..core.schema import ParseError, parse_index, parse_table
 from ..core.sqltext import quote_id, set_quote_style
-from . import common
+from . import common, theme
 from .browse import TableBrowser
 from .cellpane import CellPane
 from .common import action
@@ -62,6 +62,7 @@ class MainWindow(QMainWindow):
     def __init__(self, settings):
         super().__init__()
         self.settings = settings
+        theme.apply(settings["general/theme"])  # before any icon is drawn
         self.db = Database()
         self.db.log_listeners.append(self.logged.emit)
         self.project_path = ""
@@ -930,8 +931,8 @@ class MainWindow(QMainWindow):
 
     def apply_preferences(self, first=False):
         s = self.settings
-        scheme = (Qt.ColorScheme.Unknown, Qt.ColorScheme.Dark, Qt.ColorScheme.Light)[s["general/style"]]
-        QGuiApplication.styleHints().setColorScheme(scheme)
+        if theme.apply(s["general/theme"]):
+            self.refresh_icons()
         self.plot.apply_theme()
         self._apply_quotes()
         style = Qt.ToolButtonStyle(s["general/toolbar_style"])
@@ -950,15 +951,18 @@ class MainWindow(QMainWindow):
         if PreferencesDialog(self.settings, self).exec():
             self.apply_preferences()
 
+    def refresh_icons(self):
+        for act in self.findChildren(QAction):
+            if act.property("icon_name"):
+                act.setIcon(common.icon(act.property("icon_name")))
+
     def changeEvent(self, e):
         super().changeEvent(e)
         if e.type() == e.Type.PaletteChange and hasattr(self, "logs") and hasattr(self, "default_state"):
             dark = common.dark_mode()
             if getattr(self, "_was_dark", None) != dark:
                 self._was_dark = dark
-                for act in self.findChildren(QAction):
-                    if act.property("icon_name"):
-                        act.setIcon(common.icon(act.property("icon_name")))
+                self.refresh_icons()
                 self.sql.reload_settings()
                 self.cell.reload_settings()
                 for w in self.logs.values():

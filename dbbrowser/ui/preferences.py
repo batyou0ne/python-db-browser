@@ -94,7 +94,7 @@ class PreferencesDialog(QDialog):
             T("Remember last location"), T("Always use this location"), T("Remember last location for session only")])
         self._text(f, "general/location", "", browse=True)
         self._choice(f, "general/language", T("Language") + " *", [(T(n) if not c else n, c) for c, n in LANGUAGES.items()])
-        self._choice(f, "general/style", T("Application style"), [T("Follow the desktop style"), T("Dark style"), T("Light style")])
+        self._choice(f, "general/theme", T("Application style"), [T("Green and white"), T("Follow the desktop style"), T("Dark style"), T("Light style")])
         self._spin(f, "general/font_size", T("Font size") + " *", 0, 40, T("Default"))
         self._spin(f, "general/max_recent", T("Max Recent Files"), 0, 50)
         self._choice(f, "general/toolbar_style", T("Toolbar style"), [

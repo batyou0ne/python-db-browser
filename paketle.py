@@ -1,4 +1,6 @@
-"""Build a double-clickable application: python paketle.py
+"""Build a double-clickable application: python paketle.py ["App Name"]
+
+Another name is built next to the existing application instead of replacing it.
 
 macOS: dist/DB Browser.app and a zip of it to share. Windows: dist/DB Browser/DB Browser.exe
 Each system can only build for itself. Needs: pip install pyinstaller
@@ -12,7 +14,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NAME = "DB Browser"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "DB Browser"
+BUNDLE_ID = "org.dbbrowser.python-klon" + ("" if NAME == "DB Browser" else "." + "".join(c for c in NAME.lower() if c.isascii() and c.isalnum()))
 MAC = sys.platform == "darwin"
 
 
@@ -92,7 +95,7 @@ def main() -> None:
             sys.executable, "-m", "PyInstaller", "--noconfirm", "--windowed", "--log-level", "WARN",
             "--name", NAME, "--icon", make_icon(tmp), "--paths", ROOT,
             "--collect-submodules", "dbbrowser", "--exclude-module", "pyqtgraph.opengl", "--hidden-import", "sqlcipher3",
-            "--osx-bundle-identifier", "org.dbbrowser.python-klon",
+            "--osx-bundle-identifier", BUNDLE_ID,
             "--exclude-module", "tkinter", "--exclude-module", "pytest", "--exclude-module", "matplotlib",
             "--distpath", tmp / "dist", "--workpath", tmp / "build", "--specpath", tmp, start,
         ], check=True, cwd=tmp)

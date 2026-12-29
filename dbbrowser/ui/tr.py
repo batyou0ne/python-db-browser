@@ -219,6 +219,7 @@ Formatted ⇒ Biçimlendirilmiş
 Freeze columns ⇒ Sütunları dondur
 Function ⇒ Fonksiyon
 General ⇒ Genel
+Green and white ⇒ Yeşil ve beyaz
 Go to %1 ⇒ Git: %1
 Go to: ⇒ Git:
 Grave accents ⇒ Ters tırnak

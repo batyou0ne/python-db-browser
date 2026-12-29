@@ -12,7 +12,7 @@ DEFAULTS = {
     "general/location_mode": 0,         # 0 remember, 1 fixed, 2 this session only
     "general/location": "",
     "general/language": "",
-    "general/style": 0,                 # 0 system, 1 dark, 2 light
+    "general/theme": 0,                 # 0 green and white, 1 system, 2 dark, 3 light
     "general/font_size": 0,             # 0 = system default
     "general/max_recent": 10,
     "general/recent": [],
@@ -74,8 +74,8 @@ DEFAULTS = {
 
 EDITOR_COLORS = {
     "light": {"keyword": "#0b4fa8", "function": "#7a3e9d", "table": "#1f7a72", "comment": "#6b7a6b",
-              "identifier": "#8a4b08", "string": "#a3312c", "number": "#8a4b08", "currentline": "#eef3f8",
-              "background": "#ffffff", "foreground": "#1d1f21", "selected_bg": "#b7d3f2",
+              "identifier": "#8a4b08", "string": "#a3312c", "number": "#8a4b08", "currentline": "#eaf3ee",
+              "background": "#ffffff", "foreground": "#1d1f21", "selected_bg": "#bfe0d0",
               "selected_fg": "#1d1f21", "highlight": "#ffe08a"},
     "dark": {"keyword": "#7fb2f0", "function": "#c9a0e0", "table": "#79c7bd", "comment": "#8a968a",
              "identifier": "#e0b070", "string": "#e59a8f", "number": "#e0b070", "currentline": "#2a2e33",

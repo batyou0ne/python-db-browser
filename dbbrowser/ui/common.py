@@ -4,11 +4,12 @@ from __future__ import annotations
 import html
 
 from PyQt6.QtCore import QByteArray, QRectF, Qt
-from PyQt6.QtGui import QAction, QGuiApplication, QIcon, QKeySequence, QPainter, QPalette, QPixmap, QTextDocument
+from PyQt6.QtGui import QAction, QColor, QGuiApplication, QIcon, QKeySequence, QPainter, QPalette, QPixmap, QTextDocument
 from PyQt6.QtPrintSupport import QPrinter, QPrintPreviewDialog
 from PyQt6.QtSvg import QSvgRenderer
 from PyQt6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
+from . import theme
 from .i18n import T
 
 # 24x24 stroke paths
@@ -74,6 +75,8 @@ def icon(name: str) -> QIcon:
     palette = QGuiApplication.palette()
     for mode, role in ((QIcon.Mode.Normal, QPalette.ColorGroup.Active), (QIcon.Mode.Disabled, QPalette.ColorGroup.Disabled)):
         color = palette.color(role, QPalette.ColorRole.WindowText)
+        if mode == QIcon.Mode.Normal and theme.icon_color():
+            color = QColor(theme.icon_color())
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="{path}" fill="none" '
                f'stroke="{color.name()}" stroke-opacity="{color.alphaF():.2f}" stroke-width="1.7" '
                f'stroke-linecap="round" stroke-linejoin="round"/></svg>')

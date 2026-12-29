@@ -650,3 +650,27 @@ def test_cli_quit(tmp_path):
     assert c.execute("SELECT * FROM t").fetchall() == [(1,)]
     c.close()
     assert os.path.exists(p)
+
+
+# ---- themes --------------------------------------------------------------------------------
+def test_theme_switching(win):
+    from dbbrowser.ui import theme
+
+    def look():
+        colour = win.a_write.icon().pixmap(24).toImage()
+        drawn = {colour.pixelColor(x, y).name() for x in range(colour.width()) for y in range(colour.height())
+                 if colour.pixelColor(x, y).alpha() == 255}
+        return QApplication.palette().window().color().name(), bool(QApplication.instance().styleSheet()), theme.DEEP in drawn
+
+    win.db.execute("INSERT INTO book(title) VALUES('x')")  # an enabled icon shows the theme colour
+    win.update_actions()
+    try:
+        assert look() == (theme.OFF_WHITE, True, True)
+        for choice in (theme.DARK, theme.LIGHT, theme.SYSTEM):
+            win.settings["general/theme"] = choice
+            win.apply_preferences()
+            assert look()[1:] == (False, False) and look()[0] != theme.OFF_WHITE
+    finally:
+        win.settings["general/theme"] = theme.GREEN
+        win.apply_preferences()
+    assert look() == (theme.OFF_WHITE, True, True)
